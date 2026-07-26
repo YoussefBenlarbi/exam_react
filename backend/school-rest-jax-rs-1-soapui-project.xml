@@ -1,0 +1,803 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="c13b0cb5-62c3-41cc-b837-80b5d36c8d8a" activeEnvironment="Default" name="school-rest-jax-rs-1" resourceRoot="" soapui-version="5.9.1" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="e9a77fde-c3f5-4b8a-bbd2-29d4e56c5b7e" wsaVersion="NONE" name="StudentServiceSoapBinding" type="wsdl" bindingName="{http://soap.schoolrestjaxrs.redwan.com/}StudentServiceSoapBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService?wsdl"><con:part><con:url>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService?wsdl</con:url><con:content><![CDATA[<wsdl:definitions name="StudentService" targetNamespace="http://soap.schoolrestjaxrs.redwan.com/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://soap.schoolrestjaxrs.redwan.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http">
+  <wsdl:types>
+    <xs:schema elementFormDefault="unqualified" targetNamespace="http://soap.schoolrestjaxrs.redwan.com/" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="createStudent" type="tns:createStudent"/>
+      <xs:element name="createStudentResponse" type="tns:createStudentResponse"/>
+      <xs:element name="deleteStudent" type="tns:deleteStudent"/>
+      <xs:element name="deleteStudentResponse" type="tns:deleteStudentResponse"/>
+      <xs:element name="getAllStudents" type="tns:getAllStudents"/>
+      <xs:element name="getAllStudentsResponse" type="tns:getAllStudentsResponse"/>
+      <xs:element name="getStudentById" type="tns:getStudentById"/>
+      <xs:element name="getStudentByIdResponse" type="tns:getStudentByIdResponse"/>
+      <xs:element name="updateStudent" type="tns:updateStudent"/>
+      <xs:element name="updateStudentResponse" type="tns:updateStudentResponse"/>
+      <xs:complexType name="updateStudent">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="student" type="tns:student"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="student">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="dateOfBirth" type="xs:string"/>
+          <xs:element minOccurs="0" name="email" type="xs:string"/>
+          <xs:element minOccurs="0" name="firstName" type="xs:string"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="lastName" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="updateStudentResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:student"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getAllStudents">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="getAllStudentsResponse">
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:student"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getStudentById">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getStudentByIdResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:student"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="createStudent">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="student" type="tns:student"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="createStudentResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:student"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="deleteStudent">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="deleteStudentResponse">
+        <xs:sequence>
+          <xs:element name="return" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getAllStudentsResponse">
+    <wsdl:part element="tns:getAllStudentsResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createStudent">
+    <wsdl:part element="tns:createStudent" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudentByIdResponse">
+    <wsdl:part element="tns:getStudentByIdResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteStudent">
+    <wsdl:part element="tns:deleteStudent" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateStudent">
+    <wsdl:part element="tns:updateStudent" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAllStudents">
+    <wsdl:part element="tns:getAllStudents" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudentById">
+    <wsdl:part element="tns:getStudentById" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateStudentResponse">
+    <wsdl:part element="tns:updateStudentResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteStudentResponse">
+    <wsdl:part element="tns:deleteStudentResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createStudentResponse">
+    <wsdl:part element="tns:createStudentResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="StudentSoapService">
+    <wsdl:operation name="updateStudent">
+      <wsdl:input message="tns:updateStudent" name="updateStudent"></wsdl:input>
+      <wsdl:output message="tns:updateStudentResponse" name="updateStudentResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllStudents">
+      <wsdl:input message="tns:getAllStudents" name="getAllStudents"></wsdl:input>
+      <wsdl:output message="tns:getAllStudentsResponse" name="getAllStudentsResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStudentById">
+      <wsdl:input message="tns:getStudentById" name="getStudentById"></wsdl:input>
+      <wsdl:output message="tns:getStudentByIdResponse" name="getStudentByIdResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createStudent">
+      <wsdl:input message="tns:createStudent" name="createStudent"></wsdl:input>
+      <wsdl:output message="tns:createStudentResponse" name="createStudentResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteStudent">
+      <wsdl:input message="tns:deleteStudent" name="deleteStudent"></wsdl:input>
+      <wsdl:output message="tns:deleteStudentResponse" name="deleteStudentResponse"></wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="StudentServiceSoapBinding" type="tns:StudentSoapService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="updateStudent">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="updateStudent">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="updateStudentResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllStudents">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getAllStudents">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getAllStudentsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStudentById">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getStudentById">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getStudentByIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createStudent">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="createStudent">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="createStudentResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteStudent">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="deleteStudent">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="deleteStudentResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="StudentService">
+    <wsdl:port binding="tns:StudentServiceSoapBinding" name="StudentSoapServicePort">
+      <soap:address location="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService</con:endpoint></con:endpoints><con:operation id="da04de98-ab64-41f7-b1bd-8320cb18b15c" isOneWay="false" action="" name="createStudent" bindingOperationName="createStudent" type="Request-Response" outputName="createStudentResponse" inputName="createStudent" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="eaa3521f-0c76-42f3-a9e6-bcab2ef7288b" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:createStudent>\r
+         <!--Optional:-->\r
+         <student>\r
+            <!--Optional:-->\r
+            <dateOfBirth>1999-05-20</dateOfBirth>\r
+            <!--Optional:-->\r
+            <email>ayoub@example.com</email>\r
+            <!--Optional:-->\r
+            <firstName>Chougdali</firstName>\r
+            <!--Optional:-->\r
+            <lastName>Salami</lastName>\r
+         </student>\r
+      </soap:createStudent>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/StudentSoapService/createStudent"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="24f79334-722b-411a-ba2a-1bba672d9aa2" isOneWay="false" action="" name="deleteStudent" bindingOperationName="deleteStudent" type="Request-Response" outputName="deleteStudentResponse" inputName="deleteStudent" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="5857be7f-bee4-4eb6-8b44-3c4a9a5dd317" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:deleteStudent>\r
+         <!--Optional:-->\r
+         <id>7</id>\r
+      </soap:deleteStudent>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/StudentSoapService/deleteStudent"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="63f79313-4f9e-42d6-b536-73175e39fa6a" isOneWay="false" action="" name="getAllStudents" bindingOperationName="getAllStudents" type="Request-Response" outputName="getAllStudentsResponse" inputName="getAllStudents" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="c74492e0-34ab-4b8a-901b-3ab2cf743e63" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getAllStudents/>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/StudentSoapService/getAllStudents"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="6d2ecd94-1093-449c-9af4-0bfc4304b2bd" isOneWay="false" action="" name="getStudentById" bindingOperationName="getStudentById" type="Request-Response" outputName="getStudentByIdResponse" inputName="getStudentById" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="4e91cb97-b934-4923-8198-1a3af06abbd5" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getStudentById>\r
+         <!--Optional:-->\r
+         <id>?</id>\r
+      </soap:getStudentById>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/StudentSoapService/getStudentById"/></con:call></con:operation><con:operation id="9814fdbc-8f4f-4526-9e92-8126a40188d7" isOneWay="false" action="" name="updateStudent" bindingOperationName="updateStudent" type="Request-Response" outputName="updateStudentResponse" inputName="updateStudent" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="c1ac0eb6-a7da-42a3-921e-8ace7a656745" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/StudentService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:updateStudent>\r
+         <!--Optional:-->\r
+         <id>7</id>\r
+         <!--Optional:-->\r
+         <student>\r
+            <!--Optional:-->\r
+            <dateOfBirth>1990-01-01</dateOfBirth>\r
+            <!--Optional:-->\r
+            <email>chougdali@example.com</email>\r
+            <!--Optional:-->\r
+            <firstName>Chougdali 1</firstName>\r
+            <!--Optional:-->\r
+            <lastName>Salami 1</lastName>\r
+         </student>\r
+      </soap:updateStudent>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/StudentSoapService/updateStudent"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface><con:interface xsi:type="con:WsdlInterface" id="23a5c438-acae-485f-a418-d89df257eb97" wsaVersion="NONE" name="SubjectServiceSoapBinding" type="wsdl" bindingName="{http://soap.schoolrestjaxrs.redwan.com/}SubjectServiceSoapBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService?wsdl"><con:part><con:url>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService?wsdl</con:url><con:content><![CDATA[<wsdl:definitions name="SubjectService" targetNamespace="http://soap.schoolrestjaxrs.redwan.com/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://soap.schoolrestjaxrs.redwan.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http">
+  <wsdl:types>
+    <xs:schema elementFormDefault="unqualified" targetNamespace="http://soap.schoolrestjaxrs.redwan.com/" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="createSubject" type="tns:createSubject"/>
+      <xs:element name="createSubjectResponse" type="tns:createSubjectResponse"/>
+      <xs:element name="deleteSubject" type="tns:deleteSubject"/>
+      <xs:element name="deleteSubjectResponse" type="tns:deleteSubjectResponse"/>
+      <xs:element name="getAllSubjects" type="tns:getAllSubjects"/>
+      <xs:element name="getAllSubjectsResponse" type="tns:getAllSubjectsResponse"/>
+      <xs:element name="getSubjectById" type="tns:getSubjectById"/>
+      <xs:element name="getSubjectByIdResponse" type="tns:getSubjectByIdResponse"/>
+      <xs:element name="updateSubject" type="tns:updateSubject"/>
+      <xs:element name="updateSubjectResponse" type="tns:updateSubjectResponse"/>
+      <xs:complexType name="deleteSubject">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="deleteSubjectResponse">
+        <xs:sequence>
+          <xs:element name="return" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="updateSubject">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="subject" type="tns:subject"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="subject">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="code" type="xs:string"/>
+          <xs:element minOccurs="0" name="credits" type="xs:int"/>
+          <xs:element minOccurs="0" name="description" type="xs:string"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="name" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="updateSubjectResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:subject"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="createSubject">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="subject" type="tns:subject"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="createSubjectResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:subject"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getAllSubjects">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="getAllSubjectsResponse">
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:subject"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getSubjectById">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getSubjectByIdResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:subject"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getAllSubjectsResponse">
+    <wsdl:part element="tns:getAllSubjectsResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateSubject">
+    <wsdl:part element="tns:updateSubject" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteSubjectResponse">
+    <wsdl:part element="tns:deleteSubjectResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateSubjectResponse">
+    <wsdl:part element="tns:updateSubjectResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createSubjectResponse">
+    <wsdl:part element="tns:createSubjectResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteSubject">
+    <wsdl:part element="tns:deleteSubject" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getSubjectByIdResponse">
+    <wsdl:part element="tns:getSubjectByIdResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createSubject">
+    <wsdl:part element="tns:createSubject" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAllSubjects">
+    <wsdl:part element="tns:getAllSubjects" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getSubjectById">
+    <wsdl:part element="tns:getSubjectById" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="SubjectSoapService">
+    <wsdl:operation name="deleteSubject">
+      <wsdl:input message="tns:deleteSubject" name="deleteSubject"></wsdl:input>
+      <wsdl:output message="tns:deleteSubjectResponse" name="deleteSubjectResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateSubject">
+      <wsdl:input message="tns:updateSubject" name="updateSubject"></wsdl:input>
+      <wsdl:output message="tns:updateSubjectResponse" name="updateSubjectResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createSubject">
+      <wsdl:input message="tns:createSubject" name="createSubject"></wsdl:input>
+      <wsdl:output message="tns:createSubjectResponse" name="createSubjectResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllSubjects">
+      <wsdl:input message="tns:getAllSubjects" name="getAllSubjects"></wsdl:input>
+      <wsdl:output message="tns:getAllSubjectsResponse" name="getAllSubjectsResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSubjectById">
+      <wsdl:input message="tns:getSubjectById" name="getSubjectById"></wsdl:input>
+      <wsdl:output message="tns:getSubjectByIdResponse" name="getSubjectByIdResponse"></wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SubjectServiceSoapBinding" type="tns:SubjectSoapService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="deleteSubject">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="deleteSubject">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="deleteSubjectResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateSubject">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="updateSubject">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="updateSubjectResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createSubject">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="createSubject">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="createSubjectResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllSubjects">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getAllSubjects">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getAllSubjectsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSubjectById">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getSubjectById">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getSubjectByIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SubjectService">
+    <wsdl:port binding="tns:SubjectServiceSoapBinding" name="SubjectSoapServicePort">
+      <soap:address location="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService</con:endpoint></con:endpoints><con:operation id="df0b37a7-7ee5-4aef-ab82-b2743d6d3f89" isOneWay="false" action="" name="createSubject" bindingOperationName="createSubject" type="Request-Response" outputName="createSubjectResponse" inputName="createSubject" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="13e99528-8666-4afb-9d0e-6efe05d086ec" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:createSubject>\r
+         <!--Optional:-->\r
+         <subject>\r
+            <!--Optional:-->\r
+            <code>?</code>\r
+            <!--Optional:-->\r
+            <credits>?</credits>\r
+            <!--Optional:-->\r
+            <description>?</description>\r
+            <!--Optional:-->\r
+            <id>?</id>\r
+            <!--Optional:-->\r
+            <name>?</name>\r
+         </subject>\r
+      </soap:createSubject>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/SubjectSoapService/createSubject"/></con:call></con:operation><con:operation id="0534a04c-b907-46ca-b329-338f748cb2e6" isOneWay="false" action="" name="deleteSubject" bindingOperationName="deleteSubject" type="Request-Response" outputName="deleteSubjectResponse" inputName="deleteSubject" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="ab3a5cf1-1725-4673-9f71-bfe0bf22f3ca" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:deleteSubject>\r
+         <!--Optional:-->\r
+         <id>?</id>\r
+      </soap:deleteSubject>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/SubjectSoapService/deleteSubject"/></con:call></con:operation><con:operation id="03587e23-4ff3-4120-9024-d870b7b9d1bc" isOneWay="false" action="" name="getAllSubjects" bindingOperationName="getAllSubjects" type="Request-Response" outputName="getAllSubjectsResponse" inputName="getAllSubjects" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="9f728328-79b0-4bcc-a1fc-479409a426d6" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getAllSubjects/>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/SubjectSoapService/getAllSubjects"/></con:call><con:call id="7a07bf35-8ae7-4a61-819b-2164c6fe6a06" name="Request 2"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getAllSubjects/>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/SubjectSoapService/getAllSubjects"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="84da6ddf-b24e-4a14-937d-d75cc67eae93" isOneWay="false" action="" name="getSubjectById" bindingOperationName="getSubjectById" type="Request-Response" outputName="getSubjectByIdResponse" inputName="getSubjectById" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="27da96c2-9097-46b2-8222-e7d96b9747e7" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getSubjectById>\r
+         <!--Optional:-->\r
+         <id>?</id>\r
+      </soap:getSubjectById>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/SubjectSoapService/getSubjectById"/></con:call></con:operation><con:operation id="98eebd55-5d34-431f-9e73-77bbe315acd0" isOneWay="false" action="" name="updateSubject" bindingOperationName="updateSubject" type="Request-Response" outputName="updateSubjectResponse" inputName="updateSubject" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="531d7375-b972-424e-aded-d80c031739c1" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/SubjectService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:updateSubject>\r
+         <!--Optional:-->\r
+         <id>?</id>\r
+         <!--Optional:-->\r
+         <subject>\r
+            <!--Optional:-->\r
+            <code>?</code>\r
+            <!--Optional:-->\r
+            <credits>?</credits>\r
+            <!--Optional:-->\r
+            <description>?</description>\r
+            <!--Optional:-->\r
+            <id>?</id>\r
+            <!--Optional:-->\r
+            <name>?</name>\r
+         </subject>\r
+      </soap:updateSubject>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/SubjectSoapService/updateSubject"/></con:call></con:operation></con:interface><con:interface xsi:type="con:WsdlInterface" id="8765dc81-2977-471d-815d-37db39a97f2d" wsaVersion="NONE" name="ScoreServiceSoapBinding" type="wsdl" bindingName="{http://soap.schoolrestjaxrs.redwan.com/}ScoreServiceSoapBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService?wsdl"><con:part><con:url>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService?wsdl</con:url><con:content><![CDATA[<wsdl:definitions name="ScoreService" targetNamespace="http://soap.schoolrestjaxrs.redwan.com/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://soap.schoolrestjaxrs.redwan.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http">
+  <wsdl:types>
+    <xs:schema elementFormDefault="unqualified" targetNamespace="http://soap.schoolrestjaxrs.redwan.com/" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="createScore" type="tns:createScore"/>
+      <xs:element name="createScoreResponse" type="tns:createScoreResponse"/>
+      <xs:element name="deleteScore" type="tns:deleteScore"/>
+      <xs:element name="deleteScoreResponse" type="tns:deleteScoreResponse"/>
+      <xs:element name="getAllScores" type="tns:getAllScores"/>
+      <xs:element name="getAllScoresResponse" type="tns:getAllScoresResponse"/>
+      <xs:element name="getScoreById" type="tns:getScoreById"/>
+      <xs:element name="getScoreByIdResponse" type="tns:getScoreByIdResponse"/>
+      <xs:element name="getScoresByStudentId" type="tns:getScoresByStudentId"/>
+      <xs:element name="getScoresByStudentIdResponse" type="tns:getScoresByStudentIdResponse"/>
+      <xs:element name="getScoresBySubjectId" type="tns:getScoresBySubjectId"/>
+      <xs:element name="getScoresBySubjectIdResponse" type="tns:getScoresBySubjectIdResponse"/>
+      <xs:element name="updateScore" type="tns:updateScore"/>
+      <xs:element name="updateScoreResponse" type="tns:updateScoreResponse"/>
+      <xs:complexType name="getScoresByStudentId">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="studentId" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getScoresByStudentIdResponse">
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:score"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="score">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="examDate" type="xs:string"/>
+          <xs:element minOccurs="0" name="examType" type="xs:string"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="score" type="xs:double"/>
+          <xs:element minOccurs="0" name="studentId" type="xs:long"/>
+          <xs:element minOccurs="0" name="subjectId" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getAllScores">
+        <xs:sequence/>
+      </xs:complexType>
+      <xs:complexType name="getAllScoresResponse">
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:score"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="updateScore">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="score" type="tns:score"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="updateScoreResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:score"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="deleteScore">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="deleteScoreResponse">
+        <xs:sequence>
+          <xs:element name="return" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getScoreById">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getScoreByIdResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:score"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="createScore">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="score" type="tns:score"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="createScoreResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="return" type="tns:score"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getScoresBySubjectId">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="subjectId" type="xs:long"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="getScoresBySubjectIdResponse">
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:score"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getAllScoresResponse">
+    <wsdl:part element="tns:getAllScoresResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAllScores">
+    <wsdl:part element="tns:getAllScores" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateScore">
+    <wsdl:part element="tns:updateScore" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getScoreByIdResponse">
+    <wsdl:part element="tns:getScoreByIdResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getScoreById">
+    <wsdl:part element="tns:getScoreById" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getScoresBySubjectId">
+    <wsdl:part element="tns:getScoresBySubjectId" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getScoresByStudentIdResponse">
+    <wsdl:part element="tns:getScoresByStudentIdResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getScoresByStudentId">
+    <wsdl:part element="tns:getScoresByStudentId" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createScoreResponse">
+    <wsdl:part element="tns:createScoreResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getScoresBySubjectIdResponse">
+    <wsdl:part element="tns:getScoresBySubjectIdResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteScore">
+    <wsdl:part element="tns:deleteScore" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteScoreResponse">
+    <wsdl:part element="tns:deleteScoreResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createScore">
+    <wsdl:part element="tns:createScore" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateScoreResponse">
+    <wsdl:part element="tns:updateScoreResponse" name="parameters"></wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="ScoreSoapService">
+    <wsdl:operation name="getScoresByStudentId">
+      <wsdl:input message="tns:getScoresByStudentId" name="getScoresByStudentId"></wsdl:input>
+      <wsdl:output message="tns:getScoresByStudentIdResponse" name="getScoresByStudentIdResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllScores">
+      <wsdl:input message="tns:getAllScores" name="getAllScores"></wsdl:input>
+      <wsdl:output message="tns:getAllScoresResponse" name="getAllScoresResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateScore">
+      <wsdl:input message="tns:updateScore" name="updateScore"></wsdl:input>
+      <wsdl:output message="tns:updateScoreResponse" name="updateScoreResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteScore">
+      <wsdl:input message="tns:deleteScore" name="deleteScore"></wsdl:input>
+      <wsdl:output message="tns:deleteScoreResponse" name="deleteScoreResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getScoreById">
+      <wsdl:input message="tns:getScoreById" name="getScoreById"></wsdl:input>
+      <wsdl:output message="tns:getScoreByIdResponse" name="getScoreByIdResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createScore">
+      <wsdl:input message="tns:createScore" name="createScore"></wsdl:input>
+      <wsdl:output message="tns:createScoreResponse" name="createScoreResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getScoresBySubjectId">
+      <wsdl:input message="tns:getScoresBySubjectId" name="getScoresBySubjectId"></wsdl:input>
+      <wsdl:output message="tns:getScoresBySubjectIdResponse" name="getScoresBySubjectIdResponse"></wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ScoreServiceSoapBinding" type="tns:ScoreSoapService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getScoresByStudentId">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getScoresByStudentId">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getScoresByStudentIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllScores">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getAllScores">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getAllScoresResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateScore">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="updateScore">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="updateScoreResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteScore">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="deleteScore">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="deleteScoreResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getScoreById">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getScoreById">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getScoreByIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createScore">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="createScore">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="createScoreResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getScoresBySubjectId">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getScoresBySubjectId">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getScoresBySubjectIdResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ScoreService">
+    <wsdl:port binding="tns:ScoreServiceSoapBinding" name="ScoreSoapServicePort">
+      <soap:address location="http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService</con:endpoint></con:endpoints><con:operation id="c5c586d2-7ef7-4d19-aa44-9feadc0d08a0" isOneWay="false" action="" name="createScore" bindingOperationName="createScore" type="Request-Response" outputName="createScoreResponse" inputName="createScore" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="3bbf3933-c9eb-453b-bd02-71bdfccc851b" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:createScore>\r
+         <!--Optional:-->\r
+         <score>\r
+            <!--Optional:-->\r
+            <examDate>?</examDate>\r
+            <!--Optional:-->\r
+            <examType>?</examType>\r
+            <!--Optional:-->\r
+            <id>?</id>\r
+            <!--Optional:-->\r
+            <score>?</score>\r
+            <!--Optional:-->\r
+            <studentId>?</studentId>\r
+            <!--Optional:-->\r
+            <subjectId>?</subjectId>\r
+         </score>\r
+      </soap:createScore>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/ScoreSoapService/createScore"/></con:call></con:operation><con:operation id="1191618e-6653-46bc-a135-ab668d163fdd" isOneWay="false" action="" name="deleteScore" bindingOperationName="deleteScore" type="Request-Response" outputName="deleteScoreResponse" inputName="deleteScore" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="fbd7fe79-cd96-4f27-a354-a8f882975e98" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:deleteScore>\r
+         <!--Optional:-->\r
+         <id>?</id>\r
+      </soap:deleteScore>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/ScoreSoapService/deleteScore"/></con:call></con:operation><con:operation id="e4ebde45-fb2f-4224-90e5-baa2e29f819a" isOneWay="false" action="" name="getAllScores" bindingOperationName="getAllScores" type="Request-Response" outputName="getAllScoresResponse" inputName="getAllScores" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="72fee580-c140-40bd-b057-023a91bce41c" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getAllScores/>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/ScoreSoapService/getAllScores"/></con:call></con:operation><con:operation id="f3240423-7b2d-4aab-ad28-af2f15059a86" isOneWay="false" action="" name="getScoreById" bindingOperationName="getScoreById" type="Request-Response" outputName="getScoreByIdResponse" inputName="getScoreById" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="7ec87b2a-9e1b-45d6-b920-ca92696d8424" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getScoreById>\r
+         <!--Optional:-->\r
+         <id>?</id>\r
+      </soap:getScoreById>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/ScoreSoapService/getScoreById"/></con:call></con:operation><con:operation id="3e71ad03-a4eb-447a-ae84-0b5f35568e94" isOneWay="false" action="" name="getScoresByStudentId" bindingOperationName="getScoresByStudentId" type="Request-Response" outputName="getScoresByStudentIdResponse" inputName="getScoresByStudentId" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="ccdff5fb-c64f-4a49-80be-5c8c4f3108e9" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getScoresByStudentId>\r
+         <!--Optional:-->\r
+         <studentId>?</studentId>\r
+      </soap:getScoresByStudentId>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/ScoreSoapService/getScoresByStudentId"/></con:call></con:operation><con:operation id="7dbd4eb5-2472-4dc9-8370-0fdeb412a3cb" isOneWay="false" action="" name="getScoresBySubjectId" bindingOperationName="getScoresBySubjectId" type="Request-Response" outputName="getScoresBySubjectIdResponse" inputName="getScoresBySubjectId" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="10355134-e0e7-422c-8449-db7bfa306988" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:getScoresBySubjectId>\r
+         <!--Optional:-->\r
+         <subjectId>?</subjectId>\r
+      </soap:getScoresBySubjectId>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/ScoreSoapService/getScoresBySubjectId"/></con:call></con:operation><con:operation id="30f81575-5dc9-4ec3-84e9-c63e50f4c631" isOneWay="false" action="" name="updateScore" bindingOperationName="updateScore" type="Request-Response" outputName="updateScoreResponse" inputName="updateScore" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="75602cab-3f6c-46ad-aa54-fa8434f84537" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/school-rest-jax-rs-1.0-SNAPSHOT/ScoreService</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.schoolrestjaxrs.redwan.com/">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <soap:updateScore>\r
+         <!--Optional:-->\r
+         <id>?</id>\r
+         <!--Optional:-->\r
+         <score>\r
+            <!--Optional:-->\r
+            <examDate>?</examDate>\r
+            <!--Optional:-->\r
+            <examType>?</examType>\r
+            <!--Optional:-->\r
+            <id>?</id>\r
+            <!--Optional:-->\r
+            <score>?</score>\r
+            <!--Optional:-->\r
+            <studentId>?</studentId>\r
+            <!--Optional:-->\r
+            <subjectId>?</subjectId>\r
+         </score>\r
+      </soap:updateScore>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://soap.schoolrestjaxrs.redwan.com/ScoreSoapService/updateScore"/></con:call></con:operation></con:interface><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>

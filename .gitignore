@@ -1,0 +1,64 @@
+# Local assistant and editor metadata
+.agents/
+.codex/
+.openai/
+.claude/
+.cursor/
+.windsurf/
+.continue/
+.cline/
+.roo/
+.amazonq/
+.tabnine/
+.aider*
+**/.agents/
+**/.codex/
+**/.openai/
+**/.claude/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+CODEX.md
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+
+# Local application-server runtime and credentials
+.runtime/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.local
+
+# JavaScript
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+
+# Java and Maven
+**/target/
+*.class
+
+# Generated QA artifacts
+**/tmp/
+**/output/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
